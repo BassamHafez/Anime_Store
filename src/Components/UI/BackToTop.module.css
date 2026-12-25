@@ -1,0 +1,18 @@
+.button {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1070;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #141414;
+  color: white;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s, background 0.25s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  background: var(--brand);
+}

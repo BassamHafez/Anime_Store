@@ -6,6 +6,8 @@ const CardContext = createContext({
   addProduct: (product) => {},
   removeProduct: (id) => {},
   removeSelectedProduct: (id) => {},
+  updateAmount: (id, amount) => {},
+  clearCart: () => {},
 });
 
 export default CardContext;

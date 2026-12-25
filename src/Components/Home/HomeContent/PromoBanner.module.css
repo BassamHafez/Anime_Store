@@ -1,0 +1,42 @@
+.promoLink {
+  display: block;
+  overflow: hidden;
+}
+
+.promo img {
+  width: 100%;
+  display: block;
+  transition: transform 0.8s ease;
+}
+
+.promo:hover img {
+  transform: scale(1.03);
+}
+
+.manga {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.manga img {
+  display: block;
+  transition: transform 0.8s ease;
+}
+
+.manga:hover img {
+  transform: scale(1.03);
+}
+
+.mangaAction {
+  text-align: center;
+  margin-top: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo img,
+  .manga img {
+    transition: none;
+  }
+}

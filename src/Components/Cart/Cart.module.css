@@ -1,14 +1,36 @@
-
-.off_canvas_header{
-    background-color:#9E1D1C;
-    color: white;
-    font-weight: 900;
+.off_canvas_header {
+  background-color: #141414;
+  color: white;
+  font-weight: 700;
 }
 
-.offcanvas_footer{
-    padding: 1rem 1rem;
-    border-top: 0.0625rem solid #dee2e6;
+.offcanvas_footer {
+  padding: 1rem 1rem;
+  border-top: 1px solid var(--line);
 }
-.offcanvas_footer h5{
-    font-weight: 800;
+
+.offcanvas_footer h5 {
+  font-weight: 800;
+  margin: 0;
+}
+
+.empty {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.empty i {
+  font-size: 2rem;
+  color: var(--brand);
+  margin-bottom: 0.8rem;
+}
+
+.empty h5 {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.empty p {
+  color: var(--muted);
+  margin-bottom: 1rem;
 }

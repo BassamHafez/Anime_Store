@@ -1,0 +1,65 @@
+.card {
+  background-color: white;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.card h4 {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.card p i {
+  color: var(--brand);
+  width: 1.2rem;
+  margin-right: 0.4rem;
+}
+
+.card form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.card input,
+.card textarea {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.75rem 0.95rem;
+  color: var(--ink);
+  font-weight: 500;
+  background: white;
+}
+
+.card input:focus,
+.card textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(158, 29, 28, 0.16);
+}
+
+.thanksBox {
+  text-align: center;
+}
+
+.thanksBox i {
+  color: var(--brand);
+  font-size: 2rem;
+  margin-bottom: 0.7rem;
+}
+
+.thanks {
+  color: var(--ink);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}

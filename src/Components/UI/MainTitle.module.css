@@ -1,4 +1,8 @@
-.main_title{
-    color:#9E1D1C;
-    font-weight: 800;
+.main_title {
+  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.03em;
+  scroll-margin-top: 90px;
+  margin-left: 0.4rem;
 }

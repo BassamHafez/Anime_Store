@@ -1,0 +1,36 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 132px;
+  background-color: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 1.15rem 1rem;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.card i {
+  font-size: 1.45rem;
+  margin-bottom: 0.7rem;
+  color: var(--brand);
+}
+
+.card h5 {
+  font-weight: 700;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  background-color: var(--brand);
+  color: white;
+}
+
+.card:hover i {
+  color: white;
+}

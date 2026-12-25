@@ -1,0 +1,97 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.chip,
+.chipActive,
+.clear {
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  font-weight: 600;
+  transition: all 0.25s;
+}
+
+.chip {
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.chipActive,
+.chip:hover {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 180px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  color: var(--ink);
+  font-weight: 500;
+  background-color: white;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(158, 29, 28, 0.16);
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.metaRow p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.clear {
+  background: transparent;
+  color: var(--brand);
+  border: 1px solid rgba(158, 29, 28, 0.25);
+}
+
+.empty {
+  text-align: center;
+  margin: 3rem auto;
+  max-width: 460px;
+}
+
+.empty h3 {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.empty p {
+  margin: 0.6rem 0 1.2rem;
+  color: var(--muted);
+}

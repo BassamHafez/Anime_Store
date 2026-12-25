@@ -1,5 +1,7 @@
 import React from "react";
 import style from "./CartItem.module.css";
+import QuantityStepper from "../UI/QuantityStepper";
+import { formatPrice } from "../../data/products";
 
 const CartItem = (props) => {
   return (
@@ -14,18 +16,18 @@ const CartItem = (props) => {
         </div>
         <div className={`${style.offcanvas_body_cart_caption} col-sm-7 p-2`}>
           <h5>{props.product.name}</h5>
-          <h6>{`${props.product.price}$`}</h6>
-          <div className="d-flex justify-content-center align-items-center mt-5">
-            <button onClick={props.onAdd} className={style.plus}>
-              <i className="fas fa-plus"></i>
-            </button>
-            <span>{props.product.amount}</span>
-            <button onClick={props.onRemove} className={style.minus}>
-              <i className="fas fa-minus"></i>
-            </button>
+          <h6>{formatPrice(props.product.price)}</h6>
+          <p className={style.lineTotal}>
+            Line total {formatPrice(props.product.price * props.product.amount)}
+          </p>
+          <div className={style.stepperWrap}>
+            <QuantityStepper
+              value={props.product.amount}
+              onChange={props.onAmountChange}
+            />
           </div>
           <div className={style.trash_container}>
-            <button className={style.trash} onClick={props.onDelete}>
+            <button className={style.trash} onClick={props.onDelete} aria-label={`Delete ${props.product.name}`}>
               <i className="fa-regular fa-trash-can"></i>
             </button>
           </div>

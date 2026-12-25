@@ -1,25 +1,95 @@
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-body{
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-}
-
-button{
-    cursor: pointer;
-    border: none;
-    outline: none;
-}
-a{
-    text-decoration: none;
-    color: inherit;
+:root {
+  --brand: #9e1d1c;
+  --brand-dark: #7a1615;
+  --ink: #171717;
+  --muted: #6d6663;
+  --bg: #f3efed;
+  --card: #ffffff;
+  --line: rgba(23, 23, 23, 0.08);
+  --shadow: 0 16px 40px rgba(23, 23, 23, 0.08);
+  --radius: 20px;
 }
 
-@media screen and (max-width:768px) {
-    body{
-        font-size: 15px;
-    }
-}   
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Outfit", "Segoe UI", sans-serif;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+a,
+a:hover,
+a:focus,
+a:visited,
+.nav-link,
+.navbar-brand {
+  text-decoration: none !important;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(158, 29, 28, 0.4);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -40px;
+  background: var(--brand);
+  color: white;
+  padding: 0.5rem 0.8rem;
+  z-index: 2000;
+  border-radius: 999px;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.page-enter {
+  animation: pageFade 0.45s ease;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter {
+    animation: none;
+  }
+}

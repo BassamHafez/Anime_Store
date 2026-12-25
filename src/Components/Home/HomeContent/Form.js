@@ -1,37 +1,26 @@
-import React,{useRef ,useState} from 'react';
-import InputForm from '../../UI/InputForm';
-import Button from '../../UI/Button';
-import style from './Form.module.css';
+import React, { useState } from "react";
+import Button from "../../UI/Button";
+import QuantityStepper from "../../UI/QuantityStepper";
+import style from "./Form.module.css";
 
 const Form = (props) => {
+  const [amount, setAmount] = useState(1);
 
-const submitHandler =(e)=>
-{
-  e.preventDefault();
-  const enteredValue =inputValueRef.current.value;
-  const enteredValueNumber =+enteredValue;
-
-  props.onAddToCard(enteredValueNumber);
-}
-
-const inputValueRef = useRef();
+  const submitHandler = (e) => {
+    e.preventDefault();
+    props.onAddToCard(amount);
+  };
 
   return (
-
     <form className={style.form} onSubmit={submitHandler}>
-        <InputForm 
-        ref={inputValueRef}
-        input={{
-            id:'Amount_'+props.productId,
-            type:'number',
-            min: '1',
-            max: '5',
-            step: '1',
-            defaultValue: '1',             
-        }}/>
-        <Button name='ADD TO CARD'/>
-</form>
-  )
-}
+      <QuantityStepper
+        id={"Amount_" + props.productId}
+        value={amount}
+        onChange={setAmount}
+      />
+      <Button name="Add to Cart" type="submit" />
+    </form>
+  );
+};
 
-export default Form
+export default Form;

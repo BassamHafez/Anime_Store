@@ -1,14 +1,29 @@
-.main_btn{
-    background-color:#9E1D1C;
-    color: white;
-    padding: 0.625rem 1.25rem;
-    border-radius: 0.3125rem;
-    border: 0.0625rem solid transparent;
-    font-weight: 600;
-    transition: all .5s;
+.main_btn {
+  background-color: var(--brand);
+  color: white;
+  padding: 0.8rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(158, 29, 28, 0.22);
 }
-.main_btn:hover{
-    background-color: white;
-    color: #9E1D1C;
-    border: 0.0625rem solid #9E1D1C;
+
+.main_btn:hover {
+  background-color: var(--brand-dark);
+  color: white;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.main_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }

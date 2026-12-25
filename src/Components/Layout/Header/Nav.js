@@ -1,62 +1,89 @@
 import React, { useState, useEffect } from "react";
-// import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from "react-router-dom";
+import { Collapse } from "bootstrap";
 import style from "./Nav.module.css";
 import HeaderCardButton from "./HeaderCardButton.js";
 
 const Nav = () => {
   const [changeColor, setChangeColor] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 1) {
-        setChangeColor(true);
-      } else {
-        setChangeColor(false);
-      }
+      setChangeColor(window.scrollY > 1);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
-
     return () => window.removeEventListener("scroll", handleScroll);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const collapse = document.getElementById("navbarSupportedContent");
+    if (!collapse) {
+      return undefined;
+    }
+    const handleShown = () => setMenuOpen(true);
+    const handleHidden = () => setMenuOpen(false);
+    collapse.addEventListener("shown.bs.collapse", handleShown);
+    collapse.addEventListener("hidden.bs.collapse", handleHidden);
+    return () => {
+      collapse.removeEventListener("shown.bs.collapse", handleShown);
+      collapse.removeEventListener("hidden.bs.collapse", handleHidden);
+    };
   }, []);
 
-  let navClass = changeColor ? style.nav_colored : style.nav_not_colored;
+  useEffect(() => {
+    const collapse = document.getElementById("navbarSupportedContent");
+    if (collapse && collapse.classList.contains("show")) {
+      Collapse.getOrCreateInstance(collapse).hide();
+    }
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  let navClass =
+    !isHome || changeColor || menuOpen ? style.nav_colored : style.nav_not_colored;
 
   return (
     <div className={style.nav_container}>
-      <nav className={`${navClass} navbar navbar-expand-lg fixed-top z-2`}>
+      <nav className={`${navClass} ${style.navbar} navbar navbar-expand-lg navbar-dark fixed-top z-2`}>
         <div className="container-fluid">
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
+          <NavLink to="/" className={style.brand}>
+            Beso Store
+          </NavLink>
+          <div className={style.navActions}>
+            <HeaderCardButton />
+            <button
+              className="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span className="navbar-toggler-icon"></span>
+            </button>
+          </div>
           <div className="collapse navbar-collapse" id="navbarSupportedContent">
             <ul className="navbar-nav mb-2 mb-lg-0">
               <li className={`${style.nav_item} nav-item mx-3`}>
-                <a className="nav-link active" aria-current="page" href="#">
+                <NavLink className="nav-link" to="/">
                   Home
-                </a>
+                </NavLink>
               </li>
               <li className={`${style.nav_item} nav-item mx-3`}>
-                <a className="nav-link" href="#">
+                <NavLink className="nav-link" to="/store">
                   Store
-                </a>
+                </NavLink>
               </li>
               <li className={`${style.nav_item} nav-item mx-3`}>
-                <a className="nav-link" href="#">
+                <NavLink className="nav-link" to="/contact">
                   Contact
-                </a>
+                </NavLink>
               </li>
             </ul>
-            <div className="ms-auto">
-              <HeaderCardButton />
-            </div>
           </div>
         </div>
       </nav>

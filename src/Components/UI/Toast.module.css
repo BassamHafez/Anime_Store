@@ -1,0 +1,43 @@
+.toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: #141414;
+  color: white;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+  animation: slideIn 0.35s ease;
+  max-width: min(360px, calc(100vw - 2rem));
+}
+
+.toast i:first-child {
+  color: #ffb4b3;
+}
+
+.toast button {
+  background: transparent;
+  color: white;
+  margin-left: 0.25rem;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

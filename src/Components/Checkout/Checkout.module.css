@@ -1,0 +1,96 @@
+.card,
+.success {
+  background-color: white;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.success {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.success i {
+  color: var(--brand);
+  font-size: 2.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.card h4,
+.card h5,
+.thanks {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.card li img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.card li span {
+  display: block;
+  color: var(--muted);
+}
+
+.card li em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.card form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.card input,
+.card textarea {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.75rem 0.95rem;
+  color: var(--ink);
+  font-weight: 500;
+  background: white;
+}
+
+.card input:focus,
+.card textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(158, 29, 28, 0.16);
+}
+
+.thanks {
+  margin-bottom: 1.25rem;
+}
+
+.note {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+}
